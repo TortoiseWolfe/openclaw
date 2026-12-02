@@ -20,6 +20,16 @@ services:
         # music studio (ACE-Step) 0.6 GB free, and its audio decode hung.
         # Do not add a `devices:` reservation back without checking the studio.
         # Memory limit is 10G (was 8G) because the ~1.3 GB that sat on the card now lives in RAM.
+    environment:
+      # 1m, not Ollama's 5m default (2 Dec 2026). The gateway reaches Ollama through
+      # /v1/chat/completions, which has no per-request keep_alive, so this is the only
+      # place the hold time can be set. Measured on this tower over 48 h: a cold load of
+      # qwen3:8b-ctx16k takes 4-12 s (30-120 s only while the host is already short of
+      # memory), a cron job runs 1-10 min, and the loaded model costs about 7.8 GB of RAM.
+      # The health checks below (HEAD /, GET /api/tags) do not touch the keep-alive timer.
+      # Do not raise it to "keep the model warm": 30m would hold 7.8 GB for 2x as long
+      # to save about 13 cold loads of a few seconds each.
+      OLLAMA_KEEP_ALIVE: 1m
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 5s
