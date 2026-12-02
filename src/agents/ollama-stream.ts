@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { StreamFn } from "@mariozechner/pi-agent-core";
+import type { SimpleStreamOptions } from "@mariozechner/pi-ai";
 import type {
   AssistantMessage,
   StopReason,
@@ -20,6 +21,7 @@ interface OllamaChatRequest {
   stream: boolean;
   tools?: OllamaTool[];
   options?: Record<string, unknown>;
+  keep_alive?: string | number;
 }
 
 interface OllamaChatMessage {
@@ -312,12 +314,21 @@ export function createOllamaStreamFn(baseUrl: string): StreamFn {
           ollamaOptions.num_predict = options.maxTokens;
         }
 
+        // Allow keep_alive to be passed via stream options (e.g., from model config params)
+        // This controls how long the model stays loaded after the request.
+        // Can be a duration string (e.g., "30m", "1h") or -1 to keep indefinitely.
+        const keepAlive = (options as SimpleStreamOptions & { keepAlive?: string | number })
+          .keepAlive;
+
         const body: OllamaChatRequest = {
           model: model.id,
           messages: ollamaMessages,
           stream: true,
           ...(ollamaTools.length > 0 ? { tools: ollamaTools } : {}),
           options: ollamaOptions,
+          ...(typeof keepAlive === "string" || typeof keepAlive === "number"
+            ? { keep_alive: keepAlive }
+            : {}),
         };
 
         const headers: Record<string, string> = {

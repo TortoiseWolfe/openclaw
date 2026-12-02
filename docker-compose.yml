@@ -10,6 +10,8 @@ services:
       - "no-new-privileges:true"
     networks:
       - backend
+    environment:
+      - OLLAMA_KEEP_ALIVE=30m
     deploy:
       resources:
         limits:
