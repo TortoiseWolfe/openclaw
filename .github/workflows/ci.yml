@@ -679,6 +679,10 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: false
+          # The action's default package list includes "tools", which Google no longer
+          # publishes ("Failed to find package 'tools'"). The packages the build needs
+          # are installed in the step below.
+          packages: ""
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
