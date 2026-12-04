@@ -27,7 +27,10 @@ jobs:
 
   install-smoke:
     needs: [docs-scope]
-    if: needs.docs-scope.outputs.docs_only != 'true'
+    # Upstream only: this job installs the published openclaw package with the public installer and checks
+    # its version string, so it tests upstream's release, not this fork's code (and it fails on the
+    # released CLI's "OpenClaw <version> (<sha>)" output). See docs/fork-ci.md.
+    if: github.repository_owner == 'openclaw' && needs.docs-scope.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout CLI

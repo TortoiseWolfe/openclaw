@@ -20,6 +20,8 @@ permissions: {}
 
 jobs:
   label:
+    # Fork: upstream-only. Needs the upstream GitHub App key (secrets.GH_APP_PRIVATE_KEY) and a self-hosted runner; this fork has neither (issue 12).
+    if: github.repository_owner == 'openclaw'
     permissions:
       contents: read
       pull-requests: write
@@ -196,7 +198,7 @@ jobs:
             }
 
   backfill-pr-labels:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.repository_owner == 'openclaw' && github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
       pull-requests: write
@@ -438,6 +440,7 @@ jobs:
             core.info(`Processed ${processed} pull requests.`);
 
   label-issues:
+    if: github.repository_owner == 'openclaw'
     permissions:
       issues: write
     runs-on: self-hosted
