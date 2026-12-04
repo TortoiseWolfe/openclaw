@@ -10,6 +10,8 @@ permissions: {}
 
 jobs:
   auto-response:
+    # Fork: upstream-only. Needs the upstream GitHub App key (secrets.GH_APP_PRIVATE_KEY) and a self-hosted runner; this fork has neither (issue 12).
+    if: github.repository_owner == 'openclaw'
     permissions:
       issues: write
       pull-requests: write
