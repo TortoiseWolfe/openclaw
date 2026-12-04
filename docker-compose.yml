@@ -1,6 +1,7 @@
 services:
   ollama:
-    image: ollama/ollama@sha256:76d0c003b27db65170e88ab319ff19c9bcee41ecb8177c52ab06921dfa13abdf
+    # ollama/ollama:0.40.21 (was 0.15.2, sha256:76d0c003...): Qwen3.5 needs the newer engine.
+    image: ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
     volumes:
       - ollama-data:/root/.ollama
     ports:
@@ -28,7 +29,8 @@ services:
       start_period: 10s
 
   ollama-init:
-    image: ollama/ollama@sha256:76d0c003b27db65170e88ab319ff19c9bcee41ecb8177c52ab06921dfa13abdf
+    # ollama/ollama:0.40.21 (was 0.15.2, sha256:76d0c003...): Qwen3.5 needs the newer engine.
+    image: ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
     depends_on:
       ollama:
         condition: service_healthy
