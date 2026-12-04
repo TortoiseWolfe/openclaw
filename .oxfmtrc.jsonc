@@ -9,6 +9,23 @@
   "ignorePatterns": [
     "apps/",
     "assets/",
+    // Fork-only folders (personal data, scripts, configs); upstream's format check never covered them.
+    "config-examples/",
+    // Six source files that were already unformatted on the base branch; left alone so upstream syncs stay clean.
+    "extensions/twitch/src/config.ts",
+    "extensions/twitch/src/twitch-client.ts",
+    "src/commands/doctor-config-flow.ts",
+    "src/commands/doctor.ts",
+    "src/infra/dotenv-write.ts",
+    "src/infra/exec-approvals-allowlist.ts",
+    "CLAUDE.md",
+    "CRON-FIXES.md",
+    "docker-compose.nx01.yml",
+    "docker-compose.yml",
+    "remotion/",
+    "rpg/",
+    "toolkit/",
+    "trading-data/",
     "dist/",
     "docs/_layouts/",
     "node_modules/",
