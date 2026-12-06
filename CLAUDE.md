@@ -97,15 +97,15 @@ The old `OpenClawGateway` WSL distro is kept stopped (not deleted) as the rollba
 
 ## Dependent Repos (mounted into Docker)
 
-| Host path | Container path | What |
-|-----------|---------------|------|
-| `${OPENCLAW_CONFIG_DIR}` | `/home/node/.openclaw` | Config |
-| `${OPENCLAW_WORKSPACE_DIR}` | `/home/node/clawd` | Main workspace + skills |
-| `${TWITCH_WORKSPACE_DIR}` | `/home/node/clawd-twitch` | Twitch workspace |
-| `${BUSINESS_DEV_REPO}` | `/home/node/repos/SpokeToWork---Business-Development` | SpokeToWork data |
-| `${TRANSCRIPTS_REPO}` | `/home/node/repos/TranScripts` | Job search data, resume, references |
-| `${TRADING_DATA_DIR}` | `/home/node/repos/Trading` | Trading data (forex, stocks, crypto) |
-| `${DOCKER_MCP_CONFIG}` | `/root/.docker/mcp` (mcp-gateway) | Docker MCP Toolkit config |
+| Host path                   | Container path                                        | What                                 |
+| --------------------------- | ----------------------------------------------------- | ------------------------------------ |
+| `${OPENCLAW_CONFIG_DIR}`    | `/home/node/.openclaw`                                | Config                               |
+| `${OPENCLAW_WORKSPACE_DIR}` | `/home/node/clawd`                                    | Main workspace + skills              |
+| `${TWITCH_WORKSPACE_DIR}`   | `/home/node/clawd-twitch`                             | Twitch workspace                     |
+| `${BUSINESS_DEV_REPO}`      | `/home/node/repos/SpokeToWork---Business-Development` | SpokeToWork data                     |
+| `${TRANSCRIPTS_REPO}`       | `/home/node/repos/TranScripts`                        | Job search data, resume, references  |
+| `${TRADING_DATA_DIR}`       | `/home/node/repos/Trading`                            | Trading data (forex, stocks, crypto) |
+| `${DOCKER_MCP_CONFIG}`      | `/root/.docker/mcp` (mcp-gateway)                     | Docker MCP Toolkit config            |
 
 All paths are env vars in `.env` (gitignored). See `.env.example` for the template.
 
@@ -120,10 +120,12 @@ screening question answers, and file locations. All job data lives in
 ## Reference Files in TranScripts
 
 Security and Docker best-practices reference materials:
+
 - `~/repos/TranScripts/Claude_Edited/MoltBot/` -- setup/security expert guidance
 - `~/repos/TranScripts/Docker/Docker_Edited/` -- Docker best practices notes
 
 Trading data (in-repo at `trading-data/`, mounted via `${TRADING_DATA_DIR}`):
+
 - `trading-data/education/` -- BabyPips progress, video notes, article summaries
 - `trading-data/config/` -- multi-asset watchlist config
 - `trading-data/data/` -- multi-asset candles (forex, stocks, crypto)
@@ -145,7 +147,10 @@ Auth: `MCP_GATEWAY_AUTH_TOKEN` in `.env`
 - **GPU (tower, since 27 Nov 2026)**: the `ollama` service runs on CPU only (no `nvidia` device
   in `docker-compose.yml`). The card is shared with the music studio (ACE-Step), whose audio
   decode hung when the model held card memory. Don't add the GPU reservation back without
-  asking; the model was already about 82% on CPU.
+  asking; the model was already about 82% on CPU. For a local lane (`lane.sh --engine local`)
+  while the studio is paused, layer `docker-compose.ollama-gpu.yml` (GPU plus a 32K context) over
+  the main file with `up -d --no-deps ollama`, and recreate ollama from `docker-compose.yml`
+  alone before the studio starts again.
 - **Note**: RTX 3060 Ti has 8GB VRAM (not 12GB). 14B models don't fit — they spill to CPU RAM and timeout. All production models are 8B with 16K context (~7GB; CPU RAM on the tower since 27 Nov).
 - Model scout cron job runs monthly (1st Saturday) to research upgrades
 - Cognitive load split: local model handles mechanical tool work (file reads, API calls,
@@ -256,6 +261,7 @@ This is the single source of truth for Jonathan's skills and experience.
 ### Employment History
 
 **Trinam Drafting and Design** | Software Developer | Mar 2022 – Sep 2024 | Remote
+
 - Built C# plugins for Revit drafting software (Autodesk BIM platform)
 - Built WPF-based UI for embedding a chatbot into the Revit environment
 - Explored MAUI and Blazor as alternative UI frameworks for the Revit integration
@@ -266,15 +272,18 @@ This is the single source of truth for Jonathan's skills and experience.
   NOT full-stack web development, NOT database work at Trinam.
 
 **TechJoy Software** | Software Engineering Intern | Jan – Mar 2022 | Remote
+
 - Built responsive UI components in React and TypeScript for client web applications
 - Integrated RESTful APIs following agile methodology
 
 **Mercor** | Reviewer (Contract) | Jan 2026 – Present | Remote
+
 - Runs evaluations on LLM models (strict NDA — do not describe specific work)
 - Promoted to Reviewer after first shift
 - Demonstrates recognized expertise in AI/LLM evaluation at a professional level
 
 **TechJoy Software** | Peer Mentor | Nov 2024 – Present | Remote
+
 - Effectively leads the AI development class — instructor says he's beyond her
   and consistently finds creative ways to push AI tooling further
 - Teaches other interns how to use AI coding tools effectively
@@ -287,11 +296,13 @@ This is the single source of truth for Jonathan's skills and experience.
 - LinkedIn endorsement from instructor requested (pending)
 
 **Collective Minds Incorporated** | Lead Developer | Jan 2021 – Present | Remote
+
 - Lead development of React and React Native applications
 - Architected RESTful APIs using Node.js and Express
 - Mentored junior developers and established coding standards
 
 **ScriptHammer** | Full Stack Web Developer | Aug 2011 – Present | Cleveland, TN
+
 - Designed and developed 20+ custom web applications for small business clients
 - Built 1000+ React components across multiple projects
 - Current iteration: Next.js 15 / React 19 / Supabase SaaS platform with 46 features
@@ -300,13 +311,16 @@ This is the single source of truth for Jonathan's skills and experience.
 - Manages full project lifecycle from requirements gathering to deployment
 
 **Creative Touch** | Lead Graphic Designer | Oct 1995 – Dec 2018 | Cleveland, TN
+
 - Led design team of 3, producing visual layouts for 100+ church directories annually
 
 **Pohlner Landscaping** | Owner Operator | Mar 1997 – Mar 2020 | Cleveland, TN
+
 - Family business (took over after father passed away)
 - Built the company website — first software development project
 
 **High Country Adventures** | Photographer | Mar 2012 – Oct 2016 | Ocoee, TN
+
 - Photographed rafting groups on Ocoee River rapids, same-day photo processing and sales
 
 ### Technical Skills (Complete)
@@ -369,6 +383,7 @@ Built OpenClaw fork orchestrating 139 MCP tools. Daily AI-assisted development s
 ### Major Projects
 
 **OpenClaw / MoltBot** (2025–present) — Docker-based AI agent pipeline
+
 - Fork of openclaw/openclaw with custom services (Ollama, MCP gateway, Remotion)
 - Node.js/TypeScript, orchestrates 139 MCP tools through a gateway
 - Scheduled cron jobs, multi-agent sessions, Twitch integration
@@ -377,6 +392,7 @@ Built OpenClaw fork orchestrating 139 MCP tools. Daily AI-assisted development s
 - This is the most technically impressive current project for AI-focused roles.
 
 **ScriptHammer** (2011–present) — SaaS platform / app factory
+
 - Next.js 15, React 19, TypeScript, Supabase (PostgreSQL), Tailwind CSS
 - 46 features across 8 categories (foundation, auth, core, enhancements,
   integrations, polish, testing, payments)
@@ -392,19 +408,23 @@ Built OpenClaw fork orchestrating 139 MCP tools. Daily AI-assisted development s
 - Docker Compose dev environment with Storybook, Vitest, Playwright
 
 **SpokeToWork** (2025–present) — Workforce mobility platform
+
 - Next.js 15, React 19, TypeScript, Supabase
 - PWA with offline support, bike route planning
 - Connecting workers without car access to employment within cycling distance
 - Social impact / mission-driven — good talking point for nonprofit roles
 
 **ChatRPG** (GitHub: TortoiseWolfe/ChatRPG) — RPG gamemaster + social network
+
 - Open source game project — demonstrates Node.js + game dev history
 - Where PostgreSQL schema design experience comes from
 
 **StarWarRPG** (GitHub: TortoiseWolfe/StarWarRPG) — Star Wars West End Games RPG
+
 - Character templates and game system implementation
 
 **Punk Stack** — Design system with 12 cyberpunk/solarpunk/steampunk themes
+
 - Next.js 15, DaisyUI 5, React 19, TypeScript, Tailwind CSS 4
 - Docker Compose, Vitest, Storybook, Chromatic visual regression
 
