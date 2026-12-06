@@ -1,0 +1,26 @@
+# Opt-in: run the ollama service on the graphics card with a 32K context. Layer it over the main file:
+#
+#   docker compose -p openclaw -f docker-compose.yml -f docker-compose.ollama-gpu.yml up -d ollama
+#   docker compose -p openclaw -f docker-compose.yml up -d ollama        # back to CPU only (the default)
+#
+# Why it is a second file and not the default: docker-compose.yml keeps ollama off the card on purpose (27 Nov 2026, PR 7): a model on the
+# card left the music studio (ACE-Step) 0.6 GB free and its audio decode hung. Use this file only while the studio is not running
+# (the band studio is paused until Wed 9 Dec 2026), and go back to the default before it starts again.
+#
+# Why 32K: a local lane (lane.sh --engine local, OpenCode) sends a long prompt; at Ollama's default 4096-token window the model loaded
+# on CPU only (size_vram 0) and the reply headers took longer than OpenCode's 300 s limit ("Provider response headers timed out").
+# OLLAMA_CONTEXT_LENGTH is only the default: a model whose Modelfile sets num_ctx (the -ctx16k variants do) keeps its own number.
+# Flash attention plus an 8-bit KV cache roughly halve the cache so qwen3:8b at 32K has a chance of fitting the 8 GB card.
+services:
+  ollama:
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "32768"
+      OLLAMA_FLASH_ATTENTION: "1"
+      OLLAMA_KV_CACHE_TYPE: "q8_0"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
